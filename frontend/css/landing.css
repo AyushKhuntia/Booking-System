@@ -1,0 +1,205 @@
+/* ============================================
+   LANDING.CSS — Ferrari / Samsung Level Hero
+   Ultra-Premium Bright Landing Page
+   ============================================ */
+
+/* Layout */
+#landing-view { align-items: center; }
+
+/* ===== HERO ===== */
+.hero-container {
+    max-width: 1280px; width: 100%; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem;
+    padding: 5rem 5vw 3rem; align-items: center; min-height: calc(100vh - 72px);
+}
+.hero-content { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Badge Chip */
+.badge {
+    background: rgba(79,70,229,0.08); border: 1px solid rgba(79,70,229,0.15);
+    color: var(--accent-1); padding: 0.4rem 1.4rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 2rem;
+}
+.pulse-dot {
+    width: 8px; height: 8px; background: var(--accent-1); border-radius: 50%;
+    animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+@keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(79,70,229,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(79,70,229,0); }
+}
+
+/* Title with Character-Level Animation */
+.hero-title {
+    font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.02; font-weight: 800;
+    margin-bottom: 1.5rem; letter-spacing: -3px; position: relative;
+}
+.hero-title .gradient-text {
+    background-size: 200% auto;
+    animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+    0%,100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+}
+
+.hero-subtitle {
+    font-size: 1.2rem; color: var(--text-secondary); line-height: 1.65;
+    margin-bottom: 2rem; max-width: 88%;
+}
+
+/* Trust Indicator */
+.hero-trust {
+    display: flex; align-items: center; gap: 1rem; margin-top: 2rem;
+    font-size: 0.9rem; color: var(--text-secondary);
+}
+.avatar-stack { display: flex; }
+.avatar {
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 0.7rem; color: #fff; margin-left: -8px;
+    border: 2.5px solid var(--bg-surface); box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.avatar:first-child { margin-left: 0; }
+.avatar:hover { transform: translateY(-4px) scale(1.15); z-index: 2; }
+.a1 { background: #4f46e5; } .a2 { background: #7c3aed; }
+.a3 { background: #ec4899; } .a4 { background: #64748b; font-size: 0.85rem; }
+
+/* ===== HERO VISUAL — Floating Bento Cards ===== */
+.hero-visual {
+    position: relative; height: 520px; perspective: 1200px;
+    display: flex; align-items: center; justify-content: center;
+}
+.bento-card {
+    background: var(--bg-glass); backdrop-filter: blur(16px);
+    padding: 1.5rem 2rem; position: absolute; border-radius: 20px;
+    border: 1px solid var(--border-subtle); transition: box-shadow 0.3s;
+}
+.bento-card:hover { box-shadow: var(--shadow-lg); }
+
+.float-c1 { top: 8%; right: -2%; z-index: 2; animation: float1 7s ease-in-out infinite alternate; }
+.float-c2 { bottom: 18%; left: -8%; animation: float2 8s ease-in-out infinite alternate; border-color: rgba(124,58,237,0.25); box-shadow: 0 16px 40px rgba(124,58,237,0.1); }
+.float-c3 { top: 48%; right: -8%; animation: float3 6s ease-in-out infinite alternate; padding: 1.2rem; }
+
+@keyframes float1 { 0%{transform:translateY(0) rotate(2deg)} 100%{transform:translateY(18px) rotate(-1deg)} }
+@keyframes float2 { 0%{transform:translateY(0) rotate(-2deg)} 100%{transform:translateY(-14px) rotate(1.5deg)} }
+@keyframes float3 { 0%{transform:translateY(0) rotate(-5deg)} 100%{transform:translateY(10px) rotate(2deg)} }
+
+.c-head { font-size: 0.7rem; color: var(--text-tertiary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+.c-body { font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--text-primary); }
+.c-dot { width: 10px; height: 10px; border-radius: 50%; }
+.c-dot.green { background: #10b981; box-shadow: 0 0 12px rgba(16,185,129,0.5); animation: dotGlow 2s infinite alternate; }
+@keyframes dotGlow { 0%{box-shadow:0 0 6px rgba(16,185,129,0.3)} 100%{box-shadow:0 0 18px rgba(16,185,129,0.6)} }
+.bold { font-weight: 800; font-size: 1.7rem; font-family: 'Outfit'; }
+
+/* Mini Grid Inside Bento */
+.mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; }
+.mg { width: 20px; height: 20px; border-radius: 5px; transition: transform 0.3s; }
+.mg:hover { transform: scale(1.3); }
+.mg.s-d { background: var(--seat-designated); border: 1.5px solid var(--seat-designated-border); }
+.mg.s-f { background: var(--seat-floater); border: 1.5px solid var(--seat-floater-border); }
+.mg.s-b { background: var(--seat-booked); border: 1.5px solid var(--seat-booked-border); }
+
+/* ===== FEATURES SECTION ===== */
+.features-section {
+    max-width: 1280px; width: 100%; margin: 0 auto; padding: 6rem 5vw 4rem;
+}
+.features-header { text-align: center; margin-bottom: 3.5rem; }
+.section-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 0.6rem; }
+.section-subtitle { font-size: 1.1rem; color: var(--text-secondary); max-width: 520px; margin: 0 auto; line-height: 1.5; }
+
+.features-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+.feature-card {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 24px;
+    padding: 2.5rem 2rem; position: relative; overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+/* Shine sweep on hover */
+.feature-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.5) 50%, transparent 60%);
+    transform: translateX(-100%); transition: transform 0.8s ease;
+}
+.feature-card:hover::before { transform: translateX(100%); }
+.feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-card-hover); }
+
+.feature-icon {
+    width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+    margin-bottom: 1.5rem; transition: transform 0.4s;
+}
+.feature-card:hover .feature-icon { transform: scale(1.1) rotate(-5deg); }
+.feature-icon.blue { background: var(--color-info-bg); color: var(--accent-1); }
+.feature-icon.green { background: var(--color-success-bg); color: var(--color-success); }
+.feature-icon.purple { background: rgba(124,58,237,0.1); color: var(--accent-2); }
+.feature-icon.orange { background: var(--color-warning-bg); color: var(--color-warning); }
+.feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.3px; }
+.feature-card p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ===== STATS COUNTER ===== */
+.stats-section {
+    max-width: 1280px; width: 100%; margin: 0 auto; padding: 3rem 5vw 4rem;
+    display: flex; justify-content: center; align-items: center; gap: 3.5rem;
+}
+.stat-block { text-align: center; }
+.stat-number {
+    font-family: 'Outfit'; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800;
+    letter-spacing: -2px; background: var(--gradient-brand);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.stat-label { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.2rem; }
+.stat-divider { width: 1px; height: 60px; background: var(--border-subtle); }
+
+/* ===== HOW IT WORKS ===== */
+.how-section { max-width: 1280px; width: 100%; margin: 0 auto; padding: 3rem 5vw 5rem; }
+.steps-grid { display: flex; align-items: flex-start; justify-content: center; }
+.step-card {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 24px;
+    padding: 2.5rem 2rem; max-width: 320px; width: 100%; text-align: center;
+    box-shadow: var(--shadow-sm); transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.step-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-card-hover); }
+.step-num {
+    font-family: 'Outfit'; font-size: 3.5rem; font-weight: 800; line-height: 1;
+    background: var(--gradient-brand); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem;
+}
+.step-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+.step-card p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5; }
+.step-connector {
+    width: 60px; height: 2px; flex-shrink: 0;
+    background: linear-gradient(90deg, var(--border-subtle), var(--accent-1));
+    margin-top: 5rem;
+}
+
+/* ===== CTA ===== */
+.cta-section { max-width: 1280px; width: 100%; margin: 0 auto; padding: 1rem 5vw 4rem; }
+.cta-card {
+    background: var(--text-primary); color: #fff; padding: 5rem;
+    border-radius: 32px; text-align: center; position: relative; overflow: hidden;
+}
+.cta-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(79,70,229,0.2), transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(168,85,247,0.15), transparent 60%);
+}
+.cta-card h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; position: relative; }
+.cta-card h2 .gradient-text { background: linear-gradient(135deg, #a5b4fc, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cta-card p { font-size: 1.1rem; color: rgba(255,255,255,0.55); margin-bottom: 2rem; position: relative; }
+.cta-card .btn-primary { background: #fff; color: var(--text-primary); position: relative; }
+.cta-card .btn-primary:hover { background: #f1f5f9; }
+
+.landing-footer { width: 100%; text-align: center; padding: 2rem; font-size: 0.85rem; color: var(--text-tertiary); }
+
+@media (max-width: 1000px) {
+    .hero-container { grid-template-columns: 1fr; padding: 3rem 5vw; }
+    .hero-visual { display: none; }
+    .features-grid { grid-template-columns: repeat(2,1fr); }
+    .steps-grid { flex-direction: column; align-items: center; }
+    .step-connector { width: 2px; height: 40px; background: linear-gradient(180deg, var(--border-subtle), var(--accent-1)); }
+    .stats-section { flex-wrap: wrap; gap: 2rem; }
+}
+@media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .cta-card { padding: 3rem 1.5rem; }
+}

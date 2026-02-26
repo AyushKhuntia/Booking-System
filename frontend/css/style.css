@@ -1,0 +1,6 @@
+/* SpaceSync — Master Stylesheet
+   Imports all modular CSS files */
+@import url('base.css');
+@import url('landing.css');
+@import url('auth.css');
+@import url('dashboard.css');
